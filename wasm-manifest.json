@@ -29,7 +29,7 @@
 			"targetDir": "static/wasm/mandelbrot",
 			"entryJs": "mandelbrot_bevy.js",
 			"wasmFile": "mandelbrot_bevy_bg.wasm",
-			"wasmSha256": "9bfb7a59de87c710fd8a8954077ba971877e65a84c7e6adf28450800d932a196"
+			"wasmSha256": "e55dcd41d3278cce7e1bedca51f222e4c1611142882074c0ad5c2abeeffc5235"
 		}
 	}
 }
