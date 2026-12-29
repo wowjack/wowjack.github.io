@@ -1,1 +1,12 @@
-/_site/
+node_modules/
+.svelte-kit/
+build/
+_site/
+test-results/
+playwright-report/
+coverage/
+.direnv/
+.env
+.env.*
+!.env.example
+AGENTS.md

@@ -1,0 +1,35 @@
+{
+	"version": 1,
+	"artifacts": {
+		"bevy_boids": {
+			"repo": "wowjack/bevyboids",
+			"releaseTag": null,
+			"releaseUrl": null,
+			"archiveSha256": null,
+			"targetDir": "static/wasm/bevy_boids",
+			"entryJs": "BevyBoids.js",
+			"wasmFile": "BevyBoids_bg.wasm",
+			"wasmSha256": "31589ab3fa99be37a7fb52d38c307b6c8d0e9086037a099a32425bd2a2c7bfb4"
+		},
+		"pathfinding": {
+			"repo": "wowjack/Pathfinding",
+			"releaseTag": null,
+			"releaseUrl": null,
+			"archiveSha256": null,
+			"targetDir": "static/wasm/pathfinding",
+			"entryJs": "Pathfinding.js",
+			"wasmFile": "Pathfinding_bg.wasm",
+			"wasmSha256": "331c03e2c5ab3204d86079c058414749cf251b2f53df46332bdcb1a47b1de2b6"
+		},
+		"mandelbrot": {
+			"repo": "wowjack/mandelbrot_bevy",
+			"releaseTag": null,
+			"releaseUrl": null,
+			"archiveSha256": null,
+			"targetDir": "static/wasm/mandelbrot",
+			"entryJs": "mandelbrot_bevy.js",
+			"wasmFile": "mandelbrot_bevy_bg.wasm",
+			"wasmSha256": "9bfb7a59de87c710fd8a8954077ba971877e65a84c7e6adf28450800d932a196"
+		}
+	}
+}

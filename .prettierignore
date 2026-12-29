@@ -1,0 +1,11 @@
+AGENTS.md
+node_modules/
+.svelte-kit/
+build/
+_site/
+static/wasm/
+pnpm-lock.yaml
+flake.lock
+playwright-report/
+test-results/
+coverage/
