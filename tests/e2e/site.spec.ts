@@ -85,23 +85,30 @@ test.describe('wowjack.github.io rebuilt site', () => {
 		request
 	}) => {
 		// Regression check: Mandelbrot page has its own proper heading, not "Boids sim"
-		await page.goto('/showcase/mandelbrot');
+		await page.goto('/showcase/mandelbrot-bevy');
 		await expect(page.locator('h1')).toHaveText('Mandelbrot Set Explorer');
 
 		const iframe = page.locator('iframe[title="Mandelbrot Set Explorer WebAssembly canvas"]');
 		await expect(iframe).toBeVisible();
-		await expect(iframe).toHaveAttribute('src', '/wasm/mandelbrot/index.html?v=0');
+		await expect(iframe).toHaveAttribute('src', '/wasm/mandelbrot-bevy/index.html?v=0');
 
 		// Reload button increments the runner query parameter cleanly
 		await page.getByRole('button', { name: 'Reload' }).click();
-		await expect(iframe).toHaveAttribute('src', '/wasm/mandelbrot/index.html?v=1');
+		await expect(iframe).toHaveAttribute('src', '/wasm/mandelbrot-bevy/index.html?v=1');
 
-		// Verify static assets and .nojekyll resolve cleanly
-		const runnerRes = await request.get('/wasm/bevy_boids/index.html');
-		expect(runnerRes.status()).toBe(200);
-
-		const assetRes = await request.get('/wasm/bevy_boids/assets/boid.png');
-		expect(assetRes.status()).toBe(200);
+		// Verify static runners, bindings, and assets resolve cleanly
+		for (const assetPath of [
+			'/wasm/boids-bevy/index.html',
+			'/wasm/boids-bevy/boids_bevy.js',
+			'/wasm/boids-bevy/assets/boid.png',
+			'/wasm/pathfinding-bevy/index.html',
+			'/wasm/pathfinding-bevy/pathfinding.js',
+			'/wasm/mandelbrot-bevy/index.html',
+			'/wasm/mandelbrot-bevy/mandelbrot_bevy.js'
+		]) {
+			const res = await request.get(assetPath);
+			expect(res.status(), `Expected 200 for ${assetPath}`).toBe(200);
+		}
 	});
 
 	test('fits mobile viewports without horizontal overflow', async ({ page }) => {

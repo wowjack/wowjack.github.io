@@ -11,7 +11,11 @@ describe('WASM manifest validation and integrity', () => {
 		const raw = JSON.parse(await readFile(path.join(ROOT_DIR, 'wasm-manifest.json'), 'utf8'));
 		const manifest = validateManifest(raw, ROOT_DIR);
 
-		expect(Object.keys(manifest.artifacts)).toEqual(['bevy_boids', 'pathfinding', 'mandelbrot']);
+		expect(Object.keys(manifest.artifacts)).toEqual([
+			'boids-bevy',
+			'pathfinding-bevy',
+			'mandelbrot-bevy'
+		]);
 
 		for (const entry of Object.values(manifest.artifacts)) {
 			const wasmPath = path.join(ROOT_DIR, entry.targetDir, entry.wasmFile);
@@ -24,14 +28,14 @@ describe('WASM manifest validation and integrity', () => {
 		const makeManifest = (overrides: Record<string, unknown>) => ({
 			version: 1,
 			artifacts: {
-				bevy_boids: {
-					repo: 'wowjack/bevyboids',
+				'boids-bevy': {
+					repo: 'wowjack/boids-bevy',
 					releaseTag: null,
 					releaseUrl: null,
 					archiveSha256: null,
-					targetDir: 'static/wasm/bevy_boids',
-					entryJs: 'BevyBoids.js',
-					wasmFile: 'BevyBoids_bg.wasm',
+					targetDir: 'static/wasm/boids-bevy',
+					entryJs: 'boids_bevy.js',
+					wasmFile: 'boids_bevy_bg.wasm',
 					wasmSha256: VALID_SHA,
 					...overrides
 				}
@@ -41,7 +45,7 @@ describe('WASM manifest validation and integrity', () => {
 		expect(() => validateManifest(makeManifest({ targetDir: '../escape' }), ROOT_DIR)).toThrow(
 			/escapes repository root/
 		);
-		expect(() => validateManifest(makeManifest({ repo: 'attacker/bevyboids' }), ROOT_DIR)).toThrow(
+		expect(() => validateManifest(makeManifest({ repo: 'attacker/boids-bevy' }), ROOT_DIR)).toThrow(
 			/invalid repo/
 		);
 		expect(() =>
@@ -56,7 +60,7 @@ describe('WASM manifest validation and integrity', () => {
 		expect(() =>
 			validateManifest(
 				makeManifest({
-					releaseUrl: 'http://github.com/wowjack/bevyboids/releases/download/v1.0/wasm.tar.gz',
+					releaseUrl: 'http://github.com/wowjack/boids-bevy/releases/download/v1.0/wasm.tar.gz',
 					archiveSha256: VALID_SHA
 				}),
 				ROOT_DIR
@@ -65,7 +69,7 @@ describe('WASM manifest validation and integrity', () => {
 		expect(() =>
 			validateManifest(
 				makeManifest({
-					releaseUrl: 'https://github.com/wowjack/bevyboids/releases/download/v1.0/wasm.tar.gz',
+					releaseUrl: 'https://github.com/wowjack/boids-bevy/releases/download/v1.0/wasm.tar.gz',
 					archiveSha256: null
 				}),
 				ROOT_DIR

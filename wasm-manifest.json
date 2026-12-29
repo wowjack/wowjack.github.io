@@ -1,32 +1,32 @@
 {
 	"version": 1,
 	"artifacts": {
-		"bevy_boids": {
-			"repo": "wowjack/bevyboids",
+		"boids-bevy": {
+			"repo": "wowjack/boids-bevy",
 			"releaseTag": null,
 			"releaseUrl": null,
 			"archiveSha256": null,
-			"targetDir": "static/wasm/bevy_boids",
-			"entryJs": "BevyBoids.js",
-			"wasmFile": "BevyBoids_bg.wasm",
-			"wasmSha256": "31589ab3fa99be37a7fb52d38c307b6c8d0e9086037a099a32425bd2a2c7bfb4"
+			"targetDir": "static/wasm/boids-bevy",
+			"entryJs": "boids_bevy.js",
+			"wasmFile": "boids_bevy_bg.wasm",
+			"wasmSha256": "7a959540793d8a590c388804a965f822acf0edef15dbf60d24b18374153cfc1d"
 		},
-		"pathfinding": {
-			"repo": "wowjack/Pathfinding",
+		"pathfinding-bevy": {
+			"repo": "wowjack/pathfinding-bevy",
 			"releaseTag": null,
 			"releaseUrl": null,
 			"archiveSha256": null,
-			"targetDir": "static/wasm/pathfinding",
-			"entryJs": "Pathfinding.js",
-			"wasmFile": "Pathfinding_bg.wasm",
-			"wasmSha256": "331c03e2c5ab3204d86079c058414749cf251b2f53df46332bdcb1a47b1de2b6"
+			"targetDir": "static/wasm/pathfinding-bevy",
+			"entryJs": "pathfinding.js",
+			"wasmFile": "pathfinding_bg.wasm",
+			"wasmSha256": "1ea4bfb1dba091aafcd19757168bd43575f7469c6148bd390d89d5ac8031603b"
 		},
-		"mandelbrot": {
-			"repo": "wowjack/mandelbrot_bevy",
+		"mandelbrot-bevy": {
+			"repo": "wowjack/mandelbrot-bevy",
 			"releaseTag": null,
 			"releaseUrl": null,
 			"archiveSha256": null,
-			"targetDir": "static/wasm/mandelbrot",
+			"targetDir": "static/wasm/mandelbrot-bevy",
 			"entryJs": "mandelbrot_bevy.js",
 			"wasmFile": "mandelbrot_bevy_bg.wasm",
 			"wasmSha256": "9007ec618a193e1c69ac2cb398e5296130eb60ba693e910a7c62f367b1f4019b"

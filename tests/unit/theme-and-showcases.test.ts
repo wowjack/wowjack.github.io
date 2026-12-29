@@ -16,12 +16,25 @@ describe('theme input validation', () => {
 
 describe('showcase registry and profile data', () => {
 	it('exposes all three Bevy showcase projects with distinct titles and valid runner paths', () => {
-		expect(showcases.map((s) => s.slug)).toEqual(['bevy_boids', 'pathfinding', 'mandelbrot']);
+		expect(showcases.map((s) => s.slug)).toEqual([
+			'boids-bevy',
+			'pathfinding-bevy',
+			'mandelbrot-bevy'
+		]);
+
+		const boids = getShowcaseBySlug('boids-bevy');
+		expect(boids?.repoUrl).toBe('https://github.com/wowjack/boids-bevy');
+		expect(boids?.runnerPath).toBe('/wasm/boids-bevy/index.html');
+
+		const pathfinding = getShowcaseBySlug('pathfinding-bevy');
+		expect(pathfinding?.repoUrl).toBe('https://github.com/wowjack/pathfinding-bevy');
+		expect(pathfinding?.runnerPath).toBe('/wasm/pathfinding-bevy/index.html');
 
 		// Regression test: old site had copy-pasted "Boids sim" as the Mandelbrot page heading.
-		const mandelbrot = getShowcaseBySlug('mandelbrot');
+		const mandelbrot = getShowcaseBySlug('mandelbrot-bevy');
 		expect(mandelbrot?.title).toBe('Mandelbrot Set Explorer');
-		expect(mandelbrot?.runnerPath).toBe('/wasm/mandelbrot/index.html');
+		expect(mandelbrot?.repoUrl).toBe('https://github.com/wowjack/mandelbrot-bevy');
+		expect(mandelbrot?.runnerPath).toBe('/wasm/mandelbrot-bevy/index.html');
 
 		expect(getShowcaseBySlug('nonexistent')).toBeUndefined();
 	});
