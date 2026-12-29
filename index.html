@@ -1,85 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			try {
+				const saved = localStorage.getItem('theme');
+				if (saved === 'light' || saved === 'dark') {
+					document.documentElement.dataset.theme = saved;
+				}
+			} catch {
+				// Storage may be disabled; keep default dark theme.
+			}
+		</script>
+		<link href="./_app/immutable/entry/start.DTYtXQ5H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/P1OELeEx.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Be8J4QCF.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DyyUI3Pn.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.BR4IjA1i.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CUtVWf1Y.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CL1w3itk.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BKovD2jM.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D_X35UPu.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.BkugC4am.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CH_Sr1An.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/GidoSYmD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/XUkc8_Qq.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C-4OSRq_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CY-DwSvX.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CGgpnr9B.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/2.Dd40Ho2K.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Du-3W6LX.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/eaQ-sTSK.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CNIMnwYn.js" rel="modulepreload">
+		<!--1uha8ag--><meta name="description" content="Jack Kingham — PhD Student &amp; Security Researcher at Colorado School of Mines."/><!----><title>Jack Kingham | PhD Student &amp; Security Researcher</title>
+		<link href="./_app/immutable/assets/0.DEiNLc3X.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2.Cbrzl6kN.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip-link" href="#main-content">Skip to main content</a> <div class="app-shell"><header class="site-nav-wrapper svelte-rfuq4y"><nav class="site-nav container-wide svelte-rfuq4y" aria-label="Primary"><a class="brand svelte-rfuq4y" href="./">Jack Kingham</a> <div class="nav-right svelte-rfuq4y"><ul class="nav-links svelte-rfuq4y"><!--[--><li><a href="./" aria-current="page" class="active svelte-rfuq4y">Home</a></li><li><a href="./bio" class="svelte-rfuq4y">Bio</a></li><li><a href="./showcase" class="svelte-rfuq4y">Showcase</a></li><li><a href="./notes" class="svelte-rfuq4y">Notes</a></li><!--]--></ul> <div class="theme-control svelte-1cmi4dh"><label class="sr-only svelte-1cmi4dh" for="theme-select">Color theme</label> <select id="theme-select" aria-label="Color theme" class="svelte-1cmi4dh"><option value="dark" selected="">Dark</option><option value="light">Light</option></select></div><!----></div></nav></header><!----> <main id="main-content" class="page-main"><!--[--><div class="container home-stack svelte-1uha8ag"><header class="hero surface-card svelte-1uha8ag"><p class="eyebrow svelte-1uha8ag">Colorado School of Mines</p> <h1 class="svelte-1uha8ag">Jack Kingham</h1> <p class="headline svelte-1uha8ag">PhD Student &amp; Security Researcher</p> <div class="intro svelte-1uha8ag"><p class="svelte-1uha8ag">Currently I'm a computer science PhD student at Colorado School of Mines, advised by <a href="https://kfulton121.github.io/" rel="external noopener noreferrer" target="_blank">Dr. Kelsey Fulton</a>.</p> <p class="svelte-1uha8ag">I'm very interested in how developers interact with security; investigating the threats they face, choices they make, and the code they write.</p></div> <ul class="tag-list" aria-label="Research areas"><!--[--><li class="tag">Human Factors in Security</li><li class="tag">Developer Security Practices</li><li class="tag">Secure Software Engineering</li><li class="tag">Systems Programming &amp; Rust</li><!--]--></ul></header> <section aria-labelledby="explore-heading"><h2 id="explore-heading" class="section-heading svelte-1uha8ag">Explore</h2> <div class="card-grid"><a class="item-card" href="./bio"><div><h3>Bio &amp; Research</h3> <p>Academic background, research focus in developer security, and contact details.</p></div> <span class="card-cta svelte-1uha8ag">Read bio →</span></a> <a class="item-card" href="./showcase"><div><h3>Interactive Showcase</h3> <p>3 browser simulations written in Rust with Bevy and compiled to WebAssembly.</p></div> <span class="card-cta svelte-1uha8ag">Launch demos →</span></a> <a class="item-card" href="./notes"><div><h3>Technical Notes</h3> <p>Practical reference guides on Rust, WebAssembly, Linux virtualization, and research.</p></div> <span class="card-cta svelte-1uha8ag">Browse notes →</span></a></div></section></div><!--]--><!----></main> <footer class="site-footer svelte-jz8lnl"><div class="container-wide footer-inner svelte-jz8lnl"><p class="svelte-jz8lnl">© 2026 Jack Kingham</p> <p class="footer-links svelte-jz8lnl"><a href="https://github.com/wowjack" rel="noopener noreferrer" target="_blank">GitHub</a></p></div></footer><!----></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1rznq2n = {
+						base: new URL(".", location).pathname.slice(0, -1)
+					};
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jack Kingham</title>
-    <link rel="stylesheet" href="/includes/style.css" />
+					const element = document.currentScript.parentElement;
 
-    <!-- Syntax highlighting -->
-    <link rel="stylesheet" href="/includes/prism/prism-light.css" id="prism-light-css" disabled/>
-    <link rel="stylesheet" href="/includes/prism/prism-dark.css" id="prism-dark-css" disabled/>
-    <script src="/includes/prism/prism.js"></script>
-</head>
-
-<body class="dark">
-    <nav>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/bio">Bio</a></li>
-        <li><a href="/showcase">Showcase</a></li>
-        <li><a href="/notes">Notes</a></li>
-    </ul>
-    <div class="theme-toggle">
-    <label for="theme-select">Theme:</label>
-    <select id="theme-select">
-        <option value="dark">Dark</option>
-        <option value="light">Light</option>
-        <!-- <option value="solarized">Solarized</option> -->
-        <!-- <option value="high-contrast">High Contrast</option> -->
-    </select>
-    <script>
-        const theme_select = document.getElementById('theme-select');
-        const body = document.body;
-        let theme = localStorage.getItem("theme") || "dark";
-        theme_select.value = theme;
-        const theme_list = ["dark", "light"];
-        
-        // Change body class to theme
-        for(let t of theme_list) {
-            body.classList.remove(t);
-        }
-        body.classList.add(theme);
-
-        // Enable or disable relevant prism css file
-        let prism_dark = document.getElementById("prism-dark-css");
-        let prism_light = document.getElementById("prism-light-css");
-        prism_dark.disabled = (theme !== "dark")
-        prism_light.disabled = (theme !== "light")
-
-        theme_select.addEventListener('change', () => {
-            theme = theme_select.value;
-            for(let t of theme_list) {
-                body.classList.remove(t);
-            }
-            body.classList.add(theme);
-
-            prism_dark.disabled = (theme !== "dark")
-            prism_light.disabled = (theme !== "light")
-
-            localStorage.setItem("theme", theme);
-        });
-    </script>
-</div>
-</nav>
-
-    <div id="page-content">
-        
-<header>
-    <h1>Jack Kingham</h1>
-    <p>PhD Student & Security Researcher | Colorado School of Mines</p>
-</header>
-
-<main>
-    <p>
-        Currently I'm a computer science PhD student at Colorado School of Mines, advised by <a href="https://kfulton121.github.io/">Dr. Kelsey Fulton</a>.
-    </p>
-    <p>
-        I'm very interested in how developers interact with security; investigating the threats they face, choices they make, and the code they write.
-    </p>
-</main>
-    </div>
-</body>
-
+					Promise.all([
+						import("./_app/immutable/entry/start.DTYtXQ5H.js"),
+						import("./_app/immutable/entry/app.BR4IjA1i.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 2],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
 </html>
