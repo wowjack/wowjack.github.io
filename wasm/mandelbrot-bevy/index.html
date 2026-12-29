@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>A* Pathfinding Runner</title>
+		<title>Mandelbrot Explorer Runner</title>
 		<style>
 			:root {
 				color-scheme: dark;
@@ -53,13 +53,13 @@
 	</head>
 	<body>
 		<div id="runner-status" role="status" aria-live="polite">
-			<strong class="status-title" id="status-title">Loading A* Pathfinding…</strong>
+			<strong class="status-title" id="status-title">Loading Mandelbrot Explorer…</strong>
 			<span class="status-detail" id="status-detail">Fetching and compiling Bevy WebAssembly module.</span>
 		</div>
 		<script type="module">
-			import init from './Pathfinding.js';
+			import init from './mandelbrot_bevy.js';
 
-			const slug = 'pathfinding';
+			const slug = 'mandelbrot-bevy';
 			const statusBox = document.getElementById('runner-status');
 			const statusTitle = document.getElementById('status-title');
 			const statusDetail = document.getElementById('status-detail');
