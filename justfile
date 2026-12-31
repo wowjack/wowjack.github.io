@@ -41,11 +41,11 @@ test-unit:
 test-e2e:
     pnpm run test:e2e
 
-# Fetch and SHA-256-verify pinned WASM showcase artifacts
+# Fetch, gzip-compress (.wasm.gz), and SHA-256-verify pinned WASM showcase artifacts
 fetch-wasm:
     node ./scripts/fetch-wasm.mjs
 
-# Optimize local WASM showcase binaries in-place with wasm-opt
+# Optimize WASM showcase binaries with wasm-opt and re-compress to .wasm.gz
 optimize-wasm:
     node ./scripts/optimize-wasm.mjs
 

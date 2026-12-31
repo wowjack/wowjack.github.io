@@ -58,6 +58,7 @@
 		</div>
 		<script type="module">
 			import init from './boids_bevy.js';
+			import { fetchCompressedWasm } from '../wasm-loader.js';
 
 			const slug = 'boids-bevy';
 			const statusBox = document.getElementById('runner-status');
@@ -92,7 +93,10 @@
 
 			notifyParent('loading');
 			try {
-				await init();
+				const wasmResponse = await fetchCompressedWasm(
+					new URL('./boids_bevy_bg.wasm.gz', import.meta.url)
+				);
+				await init({ module_or_path: wasmResponse });
 				markReady();
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);

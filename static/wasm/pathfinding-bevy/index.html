@@ -58,6 +58,7 @@
 		</div>
 		<script type="module">
 			import init from './pathfinding.js';
+			import { fetchCompressedWasm } from '../wasm-loader.js';
 
 			const slug = 'pathfinding-bevy';
 			const statusBox = document.getElementById('runner-status');
@@ -92,7 +93,10 @@
 
 			notifyParent('loading');
 			try {
-				await init();
+				const wasmResponse = await fetchCompressedWasm(
+					new URL('./pathfinding_bg.wasm.gz', import.meta.url)
+				);
+				await init({ module_or_path: wasmResponse });
 				markReady();
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);

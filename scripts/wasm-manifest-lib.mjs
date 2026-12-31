@@ -1,9 +1,21 @@
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { open, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { constants as zlibConstants, createGunzip, createGzip } from 'node:zlib';
 
 const SHA256_HEX_RE = /^[a-f0-9]{64}$/;
 const ALLOWED_RELEASE_HOSTS = new Set(['github.com', 'objects.githubusercontent.com']);
+
+/**
+ * Return the gzip-compressed filename for a raw WASM filename.
+ * @param {string} wasmFile
+ * @returns {string}
+ */
+export function compressedWasmFilename(wasmFile) {
+	return `${wasmFile}.gz`;
+}
 
 /**
  * Compute the hex-encoded SHA-256 digest of a file on disk.
@@ -17,6 +29,66 @@ export async function sha256File(filePath) {
 		hash.update(chunk);
 	}
 	return hash.digest('hex');
+}
+
+/**
+ * Decompress a `.gz` file on the fly and return the hex-encoded SHA-256 digest
+ * of its uncompressed payload.
+ * @param {string} gzipFilePath
+ * @returns {Promise<string>}
+ */
+export async function sha256GzipPayload(gzipFilePath) {
+	const hash = createHash('sha256');
+	await pipeline(createReadStream(gzipFilePath), createGunzip(), async (source) => {
+		for await (const chunk of source) {
+			hash.update(chunk);
+		}
+	});
+	return hash.digest('hex');
+}
+
+/**
+ * Deterministically gzip-compress a WASM file at maximum compression level (`-9`)
+ * with a zeroed mtime and normalized UNIX OS header byte (`0x03`).
+ * @param {string} wasmPath
+ * @param {string} gzipPath
+ * @returns {Promise<void>}
+ */
+export async function compressWasmFile(wasmPath, gzipPath) {
+	const tmpPath = `${gzipPath}.tmp`;
+	try {
+		await pipeline(
+			createReadStream(wasmPath),
+			createGzip({ level: zlibConstants.Z_BEST_COMPRESSION }),
+			createWriteStream(tmpPath)
+		);
+		const handle = await open(tmpPath, 'r+');
+		try {
+			await handle.write(Buffer.from([0, 0, 0, 0]), 0, 4, 4);
+			await handle.write(Buffer.from([0x03]), 0, 1, 9);
+		} finally {
+			await handle.close();
+		}
+		await rename(tmpPath, gzipPath);
+	} catch (error) {
+		await unlink(tmpPath).catch(() => undefined);
+		throw error;
+	}
+}
+
+/**
+ * Decompress a `.gz` file on disk to `outputPath`.
+ * @param {string} gzipPath
+ * @param {string} outputPath
+ * @returns {Promise<void>}
+ */
+export async function decompressGzipFile(gzipPath, outputPath) {
+	try {
+		await pipeline(createReadStream(gzipPath), createGunzip(), createWriteStream(outputPath));
+	} catch (error) {
+		await unlink(outputPath).catch(() => undefined);
+		throw error;
+	}
 }
 
 /**

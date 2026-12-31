@@ -1,14 +1,37 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { access, readFile, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sha256File, validateManifest } from './wasm-manifest-lib.mjs';
+import {
+	compressedWasmFilename,
+	compressWasmFile,
+	decompressGzipFile,
+	sha256File,
+	validateManifest
+} from './wasm-manifest-lib.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'wasm-manifest.json');
 
+/**
+ * @param {number} bytes
+ * @returns {string}
+ */
 function formatMiB(bytes) {
 	return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+}
+
+/**
+ * @param {string} filePath
+ * @returns {Promise<boolean>}
+ */
+async function exists(filePath) {
+	try {
+		await access(filePath);
+		return true;
+	} catch {
+		return false;
+	}
 }
 
 async function main() {
@@ -17,32 +40,53 @@ async function main() {
 
 	for (const [slug, entry] of Object.entries(manifest.artifacts)) {
 		const wasmPath = path.resolve(ROOT_DIR, entry.targetDir, entry.wasmFile);
-		const tmpPath = `${wasmPath}.opt.tmp`;
-		const beforeStat = await stat(wasmPath);
+		const gzipFile = compressedWasmFilename(entry.wasmFile);
+		const gzipPath = path.resolve(ROOT_DIR, entry.targetDir, gzipFile);
+		const inTmpPath = `${wasmPath}.in.tmp`;
+		const optTmpPath = `${wasmPath}.opt.tmp`;
 
-		console.log(`Optimizing ${slug} (${entry.wasmFile}, ${formatMiB(beforeStat.size)})...`);
 		try {
+			let inputPath = wasmPath;
+			if (!(await exists(wasmPath))) {
+				if (!(await exists(gzipPath))) {
+					throw new Error(
+						`Missing WASM binary for ${slug} (expected ${entry.wasmFile} or ${gzipFile}).`
+					);
+				}
+				await decompressGzipFile(gzipPath, inTmpPath);
+				inputPath = inTmpPath;
+			}
+
+			const beforeStat = await stat(inputPath);
+			console.log(`Optimizing ${slug} (${entry.wasmFile}, ${formatMiB(beforeStat.size)})...`);
+
 			execFileSync(
 				'wasm-opt',
-				['--all-features', '-Oz', '--strip-debug', wasmPath, '-o', tmpPath],
+				['--all-features', '-Oz', '--strip-debug', inputPath, '-o', optTmpPath],
 				{
 					stdio: 'inherit'
 				}
 			);
-			await rename(tmpPath, wasmPath);
-		} catch (error) {
-			await unlink(tmpPath).catch(() => undefined);
-			throw error;
+
+			const afterStat = await stat(optTmpPath);
+			const digest = await sha256File(optTmpPath);
+			await compressWasmFile(optTmpPath, gzipPath);
+			const gzipStat = await stat(gzipPath);
+
+			if (await exists(wasmPath)) {
+				await unlink(wasmPath);
+			}
+
+			entry.wasmSha256 = digest;
+
+			const reduction = (((beforeStat.size - afterStat.size) / beforeStat.size) * 100).toFixed(1);
+			console.log(
+				`  -> raw ${formatMiB(afterStat.size)} (-${reduction}%), gzip ${formatMiB(gzipStat.size)}, sha256=${digest.slice(0, 12)}...`
+			);
+		} finally {
+			await unlink(inTmpPath).catch(() => undefined);
+			await unlink(optTmpPath).catch(() => undefined);
 		}
-
-		const afterStat = await stat(wasmPath);
-		const digest = await sha256File(wasmPath);
-		entry.wasmSha256 = digest;
-
-		const reduction = (((beforeStat.size - afterStat.size) / beforeStat.size) * 100).toFixed(1);
-		console.log(
-			`  -> ${formatMiB(afterStat.size)} (-${reduction}%), sha256=${digest.slice(0, 12)}...`
-		);
 	}
 
 	await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');

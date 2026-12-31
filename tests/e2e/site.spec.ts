@@ -96,19 +96,45 @@ test.describe('wowjack.github.io rebuilt site', () => {
 		await page.getByRole('button', { name: 'Reload' }).click();
 		await expect(iframe).toHaveAttribute('src', '/wasm/mandelbrot-bevy/index.html?v=1');
 
-		// Verify static runners, bindings, and assets resolve cleanly
+		// Verify static runners, loader, bindings, compressed WASM binaries, and assets resolve cleanly
 		for (const assetPath of [
+			'/wasm/wasm-loader.js',
 			'/wasm/boids-bevy/index.html',
 			'/wasm/boids-bevy/boids_bevy.js',
+			'/wasm/boids-bevy/boids_bevy_bg.wasm.gz',
 			'/wasm/boids-bevy/assets/boid.png',
 			'/wasm/pathfinding-bevy/index.html',
 			'/wasm/pathfinding-bevy/pathfinding.js',
+			'/wasm/pathfinding-bevy/pathfinding_bg.wasm.gz',
 			'/wasm/mandelbrot-bevy/index.html',
-			'/wasm/mandelbrot-bevy/mandelbrot_bevy.js'
+			'/wasm/mandelbrot-bevy/mandelbrot_bevy.js',
+			'/wasm/mandelbrot-bevy/mandelbrot_bevy_bg.wasm.gz'
 		]) {
 			const res = await request.get(assetPath);
 			expect(res.status(), `Expected 200 for ${assetPath}`).toBe(200);
 		}
+
+		// Raw uncompressed .wasm files must not be published alongside .wasm.gz
+		for (const rawWasmPath of [
+			'/wasm/boids-bevy/boids_bevy_bg.wasm',
+			'/wasm/pathfinding-bevy/pathfinding_bg.wasm',
+			'/wasm/mandelbrot-bevy/mandelbrot_bevy_bg.wasm'
+		]) {
+			const res = await request.get(rawWasmPath);
+			expect(res.headers()['content-type'] ?? '').not.toContain('application/wasm');
+		}
+
+		// Verify real browser DecompressionStream('gzip') -> WebAssembly.compileStreaming pipeline
+		const exportCount = await page.evaluate(async () => {
+			// @ts-expect-error Runtime browser dynamic import from static path
+			const { fetchCompressedWasm } = await import('/wasm/wasm-loader.js');
+			const wasmResponse = await fetchCompressedWasm(
+				'/wasm/pathfinding-bevy/pathfinding_bg.wasm.gz'
+			);
+			const mod = await WebAssembly.compileStreaming(wasmResponse);
+			return WebAssembly.Module.exports(mod).length;
+		});
+		expect(exportCount).toBeGreaterThan(0);
 	});
 
 	test('fits mobile viewports without horizontal overflow', async ({ page }) => {

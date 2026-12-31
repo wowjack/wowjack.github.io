@@ -1,13 +1,23 @@
 import { execFileSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sha256File, validateManifest } from './wasm-manifest-lib.mjs';
+import {
+	compressedWasmFilename,
+	compressWasmFile,
+	sha256File,
+	sha256GzipPayload,
+	validateManifest
+} from './wasm-manifest-lib.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'wasm-manifest.json');
 
+/**
+ * @param {string} filePath
+ * @returns {Promise<boolean>}
+ */
 async function exists(filePath) {
 	try {
 		await access(filePath);
@@ -46,16 +56,19 @@ async function main() {
 		const targetDir = path.resolve(ROOT_DIR, entry.targetDir);
 		const jsPath = path.join(targetDir, entry.entryJs);
 		const wasmPath = path.join(targetDir, entry.wasmFile);
+		const gzipFile = compressedWasmFilename(entry.wasmFile);
+		const gzipPath = path.join(targetDir, gzipFile);
 
 		if (entry.releaseUrl !== null && entry.archiveSha256 !== null) {
+			const cachedSha = (await exists(gzipPath))
+				? await sha256GzipPayload(gzipPath).catch(() => null)
+				: null;
 			const alreadyValid =
-				(await exists(jsPath)) &&
-				(await exists(wasmPath)) &&
-				(await sha256File(wasmPath)) === entry.wasmSha256;
+				(await exists(jsPath)) && !(await exists(wasmPath)) && cachedSha === entry.wasmSha256;
 
 			if (alreadyValid) {
 				console.log(
-					`[${slug}] Local WASM matches pinned SHA-256 (${entry.wasmSha256.slice(0, 12)}...).`
+					`[${slug}] Local ${gzipFile} matches pinned SHA-256 (${entry.wasmSha256.slice(0, 12)}...).`
 				);
 				continue;
 			}
@@ -89,20 +102,32 @@ async function main() {
 			}
 		}
 
+		if (await exists(wasmPath)) {
+			const actualRawSha = await sha256File(wasmPath);
+			if (actualRawSha !== entry.wasmSha256) {
+				throw new Error(
+					`[${slug}] WASM SHA-256 mismatch: expected ${entry.wasmSha256}, got ${actualRawSha}`
+				);
+			}
+			console.log(`[${slug}] Compressing ${entry.wasmFile} -> ${gzipFile}...`);
+			await compressWasmFile(wasmPath, gzipPath);
+			await unlink(wasmPath);
+		}
+
 		if (!(await exists(jsPath))) {
 			throw new Error(`[${slug}] Missing JS bindings at ${entry.targetDir}/${entry.entryJs}`);
 		}
-		if (!(await exists(wasmPath))) {
-			throw new Error(`[${slug}] Missing WASM binary at ${entry.targetDir}/${entry.wasmFile}`);
+		if (!(await exists(gzipPath))) {
+			throw new Error(`[${slug}] Missing compressed WASM binary at ${entry.targetDir}/${gzipFile}`);
 		}
 
-		const actualWasmSha = await sha256File(wasmPath);
+		const actualWasmSha = await sha256GzipPayload(gzipPath);
 		if (actualWasmSha !== entry.wasmSha256) {
 			throw new Error(
 				`[${slug}] WASM SHA-256 mismatch: expected ${entry.wasmSha256}, got ${actualWasmSha}`
 			);
 		}
-		console.log(`[${slug}] Verified ${entry.wasmFile} (sha256=${actualWasmSha.slice(0, 12)}...).`);
+		console.log(`[${slug}] Verified ${gzipFile} (sha256=${actualWasmSha.slice(0, 12)}...).`);
 	}
 }
 
