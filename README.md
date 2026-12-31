@@ -19,11 +19,11 @@ All day-to-day workflows are exposed through the root `justfile`:
 
 - `just dev` — Start the local SvelteKit dev server.
 - `just build` — Build the prerendered static site into `./build`.
-- `just preview` — Preview the production static build locally.
+- `just run` — Serve the production build from `./build` locally (run `just build` first).
 - `just fmt` — Format all source files with Prettier.
-- `just lint` — Verify formatting and run ESLint.
-- `just test` — Run Vitest unit tests and Playwright end-to-end tests.
-- `just check` — Run the full verification suite (`lint`, `svelte-check`, unit tests, production build, and Playwright E2E tests).
+- `just lint` — Run ESLint and `svelte-check`.
+- `just test` — Run Vitest unit tests and Playwright end-to-end tests (`just test-unit` and `just test-e2e` run one or the other).
+- `just check` — Run the full verification suite (format check, `lint`, production build, and `test`).
 - `just fetch-wasm` — Fetch (if `releaseUrl` is configured) and SHA-256-verify all Bevy WASM showcase binaries against `wasm-manifest.json`.
 - `just optimize-wasm` — Optimize staged `.wasm` showcase binaries in-place with `wasm-opt -Oz` and update `wasm-manifest.json`.
 - `just clean` — Remove build outputs and temporary test artifacts.

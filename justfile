@@ -12,17 +12,22 @@ dev *args:
 build:
     pnpm run build
 
-# Preview the production static build locally
-preview *args:
+# Serve the production build from ./build (run `just build` first)
+run *args:
     pnpm run preview "$@"
 
 # Format all source files with Prettier
 fmt:
     pnpm run fmt
 
-# Check formatting and run ESLint
+[private]
+fmt-check:
+    pnpm run fmt:check
+
+# Run ESLint and svelte-check
 lint:
     pnpm run lint
+    pnpm run check
 
 # Run unit and end-to-end tests
 test:
@@ -44,13 +49,8 @@ fetch-wasm:
 optimize-wasm:
     node ./scripts/optimize-wasm.mjs
 
-# Run all verification steps (format check, lint, typecheck, unit tests, build, E2E tests)
-check:
-    pnpm run lint
-    pnpm run check
-    pnpm run test:unit
-    pnpm run build
-    pnpm run test:e2e
+# Run all verification steps (format check, lint, typecheck, build, unit and E2E tests)
+check: fmt-check lint build test
 
 # Remove build outputs and temporary test artifacts
 clean:

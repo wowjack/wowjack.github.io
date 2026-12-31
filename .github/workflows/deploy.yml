@@ -31,8 +31,9 @@ jobs:
       - name: Verify or fetch WASM showcase artifacts
         run: node ./scripts/fetch-wasm.mjs
 
-      - name: Run lint, typecheck, and unit tests
+      - name: Run format check, lint, typecheck, and unit tests
         run: |
+          pnpm run fmt:check
           pnpm run lint
           pnpm run check
           pnpm run test:unit
